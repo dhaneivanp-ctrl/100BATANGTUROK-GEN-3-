@@ -1,0 +1,125 @@
+local Rayfield = loadstring(game:HttpGet('https://sirius.menu/rayfield'))()
+
+local Window = Rayfield:CreateWindow({
+   Name = "GOMA MAIN SCRIPT",
+   Icon = 0, -- Icon in Topbar. Can use Lucide Icons (string) or Roblox Image (number). 0 to use no icon (default).
+   LoadingTitle = "Made by CHATGPT",
+   LoadingSubtitle = "by CHATGPT",
+   ConfigurationSaving = {
+      Enabled = false,
+      FolderName = nil, -- Create a custom folder for your hub/game
+      FileName = "TAONG GOMA"
+   },
+
+   Discord = {
+      Enabled = true, -- Prompt the user to join your Discord server if their executor supports it
+      Invite = "/j4zxsUtS", -- The Discord invite code, do not include discord.gg/. E.g. discord.gg/ ABCD would be ABCD
+      RememberJoins = true -- Set this to false to make them join the discord every time they load it up
+   },
+
+   KeySystem = true, -- Set this to true to use our key system
+   KeySettings = {
+      Title = "TAONG GOMA MAIN",
+      Subtitle = "LINK IN DISCORD",
+      Note = "TAONG GOMA ON TOP PADIN", -- Use this to tell the user how to get a key
+      FileName = "Check Discord For Key", -- It is recommended to use something unique as other scripts using Rayfield may overwrite your key file
+      SaveKey = false, -- The user's key will be saved, but if you change the key, they will be unable to use your script
+      GrabKeyFromSite = true, -- If this is true, set Key below to the RAW site you would like Rayfield to get the key from
+      Key = {"https://pastebin.com/raw/PqxBa2Ye"} -- List of keys that will be accepted by the system, can be RAW file links (pastebin, github etc) or simple strings ("hello","key22")
+   }
+})
+local MainTab = Window:CreateTab("MAIN SCRIPT", nil) -- Title, Image
+local MainSection = MainTab:CreateSection("Main")
+
+Rayfield:Notify({
+   Title = "TAONG GOMA",
+   Content = "Thankyou For Using TAONG GOMA Script",
+   Duration = 5,
+   Image = nil,
+})
+
+local Button = MainTab:CreateButton({
+   Name = "INFINITE YIELD [GOMA]",
+   Callback = function()
+    loadstring(game:HttpGet(('https://raw.githubusercontent.com/EdgeIY/infiniteyield/master/source'),true))()
+   end,
+})
+
+local Button = MainTab:CreateButton({
+   Name = "MUSIC EXPO [GOMA]",
+   Callback = function()
+    loadstring(game:HttpGet("https://pastebin.com/raw/i0BvGEMG"))
+   end,
+})
+
+local Button = MainTab:CreateButton({
+   Name = "ESP [GOMA]",
+   Callback = function()
+   -- UI Setup
+local ScreenGui = Instance.new("ScreenGui", game.Players.LocalPlayer:WaitForChild("PlayerGui"))
+ScreenGui.Name = "ESP_UI"
+
+local ToggleButton = Instance.new("TextButton", ScreenGui)
+ToggleButton.Size = UDim2.new(0, 100, 0, 40)
+ToggleButton.Position = UDim2.new(0, 10, 0, 10)
+ToggleButton.Text = "Toggle ESP"
+ToggleButton.BackgroundColor3 = Color3.new(0.2, 0.2, 0.2)
+ToggleButton.TextColor3 = Color3.new(1, 1, 1)
+
+local ShowNameButton = Instance.new("TextButton", ScreenGui)
+ShowNameButton.Size = UDim2.new(0, 100, 0, 40)
+ShowNameButton.Position = UDim2.new(0, 10, 0, 60)
+ShowNameButton.Text = "Show Name: ON"
+ShowNameButton.BackgroundColor3 = Color3.new(0.2, 0.2, 0.2)
+ShowNameButton.TextColor3 = Color3.new(1, 1, 1)
+
+local HighlightButton = Instance.new("TextButton", ScreenGui)
+HighlightButton.Size = UDim2.new(0, 100, 0, 40)
+HighlightButton.Position = UDim2.new(0, 10, 0, 110)
+HighlightButton.Text = "Highlight: ON"
+HighlightButton.BackgroundColor3 = Color3.new(0.2, 0.2, 0.2)
+HighlightButton.TextColor3 = Color3.new(1, 1, 1)
+
+local ESPEnabled = false
+local ShowName = true
+local HighlightEnabled = true
+
+-- Armazenar jogadores que estavam no servidor antes de você
+local playersBefore = {}
+
+-- ESP Function
+local function createESPBox(player, isNewPlayer)
+    -- Criar o quadrado para ESP
+    local box = Drawing.new("Square")
+    box.Visible = false
+    box.Color = isNewPlayer and Color3.new(0, 1, 0) or Color3.new(1, 0, 0)  -- Verde para novos, vermelho para antigos
+    box.Thickness = 2
+    box.Filled = false
+
+    -- Criar o nome do jogador
+    local nameLabel = Drawing.new("Text")
+    nameLabel.Visible = false
+    nameLabel.Text = player.Name
+    nameLabel.Color = Color3.new(1, 1, 1)
+    nameLabel.Size = 20
+    nameLabel.Center = true
+    nameLabel.Outline = true
+    nameLabel.OutlineColor = Color3.new(0, 0, 0)
+
+    local highlight = nil
+    if HighlightEnabled then
+        highlight = Instance.new("Highlight", player.Character)
+        highlight.FillColor = isNewPlayer and Color3.new(0, 1, 0) or Color3.new(1, 1, 0)  -- Verde para novos, amarelo para antigos
+        highlight.OutlineColor = Color3.new(1, 0, 0)
+        highlight.OutlineTransparency = 0.5
+    end
+
+    local runService = game:GetService("RunService")
+
+    local function update()
+        runService.RenderStepped:Connect(function()
+            if ESPEnabled and player.Character and player.Character:FindFirstChild("HumanoidRootPart") then
+                local hrp = player.Character.HumanoidRootPart
+                local vector, onScreen = workspace.CurrentCamera:WorldToViewportPoint(hrp.Position)
+
+     
